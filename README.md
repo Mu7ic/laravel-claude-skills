@@ -5,6 +5,10 @@ Production-minded **Agent Skills for Laravel and PostgreSQL**. Drop them into Cl
 ![validate](https://github.com/Mu7ic/laravel-claude-skills/actions/workflows/validate.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
+![laravel-n-plus-one-audit finds and fixes N+1 queries in a Laravel app](docs/demo.gif)
+
+*Real `claude` run on a demo app: the `laravel-n-plus-one-audit` skill triggers on its own, finds 7 issues and fixes them.*
+
 > Built by a backend developer with 10+ years of Laravel / PostgreSQL / microservices experience.
 
 ## Skills
