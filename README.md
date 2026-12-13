@@ -1,0 +1,63 @@
+# laravel-claude-skills
+
+Production-minded **Agent Skills for Laravel and PostgreSQL**. Drop them into Claude Code (or any agent that supports `SKILL.md`) and get senior-level code review, N+1 audits, Pest tests, safe migrations and API scaffolding.
+
+![validate](https://github.com/Mu7ic/laravel-claude-skills/actions/workflows/validate.yml/badge.svg)
+![license](https://img.shields.io/badge/license-MIT-blue)
+
+> Built by a backend developer with 10+ years of Laravel / PostgreSQL / microservices experience.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [`laravel-code-review`](skills/laravel-code-review/SKILL.md) | Security, validation, authorization, transactions and architecture review |
+| [`laravel-n-plus-one-audit`](skills/laravel-n-plus-one-audit/SKILL.md) | Finds and fixes N+1 queries in loops, Blade and API Resources |
+| [`pest-test-generator`](skills/pest-test-generator/SKILL.md) | Pest feature tests with datasets, auth cases and fakes |
+| [`postgres-migration-safety`](skills/postgres-migration-safety/SKILL.md) | Lock-safe migrations: concurrent indexes, `NOT VALID` constraints, backfills |
+| [`laravel-api-resource-scaffold`](skills/laravel-api-resource-scaffold/SKILL.md) | Full CRUD API (migration to tests) from a short model description |
+
+## Install
+
+Personal (all projects):
+
+```bash
+git clone https://github.com/Mu7ic/laravel-claude-skills.git
+mkdir -p ~/.claude/skills
+cp -r laravel-claude-skills/skills/* ~/.claude/skills/
+```
+
+Single project:
+
+```bash
+mkdir -p .claude/skills
+cp -r laravel-claude-skills/skills/* .claude/skills/
+```
+
+Restart Claude Code. Skills trigger automatically from their descriptions.
+
+## Usage examples
+
+- "Review this PR for Laravel best practices" -> `laravel-code-review`
+- "Why is this page slow? Check for N+1" -> `laravel-n-plus-one-audit`
+- "Write Pest tests for `POST /api/orders`" -> `pest-test-generator`
+- "Is this migration safe on a 50M-row table?" -> `postgres-migration-safety`
+- "Scaffold an API for an `Invoice` model with amount, status, due_date" -> `laravel-api-resource-scaffold`
+
+## Validate
+
+```bash
+php tools/validate-skills.php
+```
+
+CI runs the same check on every PR.
+
+## Contributing
+
+PRs welcome. A new skill is one folder `skills/<kebab-name>/SKILL.md` with `name` (matching the folder) and `description` in the frontmatter. Keep the description specific: it decides when the skill is triggered. Run the validator before opening a PR.
+
+Ideas wanted: Livewire, Filament, Horizon/queues tuning, Octane, multi-tenancy, Laravel upgrade guides.
+
+## License
+
+MIT
