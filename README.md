@@ -24,7 +24,22 @@ Production-minded **Agent Skills for Laravel and PostgreSQL**. Drop them into Cl
 
 ## Install
 
-Personal (all projects):
+As a Claude Code plugin (recommended, Claude Code 2.1.275+):
+
+```
+/plugin install laravel-skills --marketplace Mu7ic/laravel-claude-skills
+```
+
+On older versions, add the marketplace first:
+
+```
+/plugin marketplace add Mu7ic/laravel-claude-skills
+/plugin install laravel-skills@laravel-claude-skills
+```
+
+Update later with `/plugin update laravel-skills`. All six skills together add about 300 tokens to each session; the full text of a skill is loaded only when it triggers.
+
+Manual install, personal (all projects):
 
 ```bash
 git clone https://github.com/Mu7ic/laravel-claude-skills.git
@@ -32,7 +47,7 @@ mkdir -p ~/.claude/skills
 cp -r laravel-claude-skills/skills/* ~/.claude/skills/
 ```
 
-Single project:
+Manual install, single project:
 
 ```bash
 mkdir -p .claude/skills
@@ -40,6 +55,10 @@ cp -r laravel-claude-skills/skills/* .claude/skills/
 ```
 
 Restart Claude Code. Skills trigger automatically from their descriptions.
+
+## Try it
+
+[`examples/demo-app`](examples/demo-app) is a small Laravel skeleton with N+1 queries and an unsafe payment job planted on purpose. [`examples/README.md`](examples/README.md) lists the prompts to run and every issue the skills should find.
 
 ## Usage examples
 

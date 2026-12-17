@@ -1,0 +1,48 @@
+# Examples
+
+`demo-app/` is a small Laravel 12 code skeleton with bugs planted on purpose. It is not a runnable app (no `vendor/`, no migrations): it exists so you can see what the skills find and fix.
+
+Install the skills (see the main README), open Claude Code in `examples/demo-app` and try the prompts below. Skills trigger on their own; you do not need to name them.
+
+## N+1 queries -> `laravel-n-plus-one-audit`
+
+Files: `PostController.php`, `resources/views/posts/index.blade.php`, `PostResource.php`.
+
+```
+Why is the /posts page slow? Check PostController, the view and PostResource for N+1 and fix it.
+```
+
+Planted issues:
+
+1. `Post::latest()->get()` loads no relations.
+2. `$post->author` in the Blade loop.
+3. `$post->comments()->count()` runs a `COUNT` per post.
+4. `$post->comments` and `$comment->author` in the nested loop.
+5. The API endpoint loads no relations.
+6. `PostResource` reads `author`, `comments` and `tags` without `whenLoaded`.
+7. No `Model::preventLazyLoading()`.
+
+Expected result: `/posts` goes from `1 + 3N + M` queries to 4.
+
+## Queue safety -> `laravel-queue-safety`
+
+Files: `app/Jobs/ChargeOrder.php`, `CheckoutController.php`, `config/queue.php`.
+
+```
+Review the ChargeOrder job and how CheckoutController dispatches it. Is this safe for production?
+```
+
+Planted issues:
+
+1. `Http::post()` does not throw on 4xx/5xx, so a declined card marks the order paid.
+2. `catch (\Throwable)` swallows errors, so `$tries` never applies.
+3. `uniqid()` idempotency key changes on every attempt.
+4. `retry_after` (90) is lower than `$timeout` (120).
+5. The job is dispatched inside `DB::transaction()` with `after_commit => false`.
+6. `$tries` without `$backoff`.
+7. No `Http::timeout()`.
+8. The whole cart and loaded relations go into the payload.
+9. The cart is written to the error log.
+10. The email is sent inside the charge job.
+
+Run `git stash` or `git checkout .` between attempts to get the buggy code back.

@@ -1,0 +1,13 @@
+{
+  "name": "laravel-skills",
+  "version": "1.1.0",
+  "description": "Production-minded skills for Laravel and PostgreSQL: code review, N+1 audit, Pest tests, lock-safe migrations, API scaffolding and queue safety.",
+  "author": {
+    "name": "Mu7ic",
+    "url": "https://github.com/Mu7ic"
+  },
+  "homepage": "https://github.com/Mu7ic/laravel-claude-skills",
+  "repository": "https://github.com/Mu7ic/laravel-claude-skills",
+  "license": "MIT",
+  "keywords": ["laravel", "php", "postgresql", "pest", "queues", "code-review"]
+}

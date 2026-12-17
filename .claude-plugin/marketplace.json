@@ -1,0 +1,16 @@
+{
+  "name": "laravel-claude-skills",
+  "owner": {
+    "name": "Mu7ic",
+    "url": "https://github.com/Mu7ic"
+  },
+  "plugins": [
+    {
+      "name": "laravel-skills",
+      "source": "./",
+      "description": "Production-minded skills for Laravel and PostgreSQL: code review, N+1 audit, Pest tests, lock-safe migrations, API scaffolding and queue safety.",
+      "version": "1.1.0",
+      "category": "development"
+    }
+  ]
+}
