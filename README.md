@@ -20,6 +20,7 @@ Production-minded **Agent Skills for Laravel and PostgreSQL**. Drop them into Cl
 | [`pest-test-generator`](skills/pest-test-generator/SKILL.md) | Pest feature tests with datasets, auth cases and fakes |
 | [`postgres-migration-safety`](skills/postgres-migration-safety/SKILL.md) | Lock-safe migrations: concurrent indexes, `NOT VALID` constraints, backfills |
 | [`laravel-api-resource-scaffold`](skills/laravel-api-resource-scaffold/SKILL.md) | Full CRUD API (migration to tests) from a short model description |
+| [`laravel-queue-safety`](skills/laravel-queue-safety/SKILL.md) | Idempotent jobs, `afterCommit`, retries with backoff, `timeout` vs `retry_after`, safe payloads |
 
 ## Install
 
@@ -47,6 +48,7 @@ Restart Claude Code. Skills trigger automatically from their descriptions.
 - "Write Pest tests for `POST /api/orders`" -> `pest-test-generator`
 - "Is this migration safe on a 50M-row table?" -> `postgres-migration-safety`
 - "Scaffold an API for an `Invoice` model with amount, status, due_date" -> `laravel-api-resource-scaffold`
+- "Can this job charge a customer twice?" -> `laravel-queue-safety`
 
 ## Validate
 
@@ -60,7 +62,7 @@ CI runs the same check on every PR.
 
 PRs welcome. A new skill is one folder `skills/<kebab-name>/SKILL.md` with `name` (matching the folder) and `description` in the frontmatter. Keep the description specific: it decides when the skill is triggered. Run the validator before opening a PR.
 
-Ideas wanted: Livewire, Filament, Horizon/queues tuning, Octane, multi-tenancy, Laravel upgrade guides.
+Ideas wanted: Livewire, Filament, Octane, multi-tenancy, Laravel upgrade guides.
 
 ## License
 
