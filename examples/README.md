@@ -45,4 +45,29 @@ Planted issues:
 9. The cart is written to the error log.
 10. The email is sent inside the charge job.
 
+## HTTP client resilience -> `laravel-http-client-resilience`
+
+Files: `app/Services/InventoryClient.php`, `ReservationController.php`, `tests/Feature/ReservationTest.php`.
+
+```
+Review InventoryClient, ReservationController and ReservationTest. Is this ready for production?
+```
+
+Planted issues:
+
+1. No `timeout` / `connectTimeout` (defaults are 30 s / 10 s) in a web request.
+2. `retry(3)` without `when`: retries `4xx` too.
+3. The retried `POST` has no idempotency key, so a retry can reserve stock twice.
+4. No backoff between retries.
+5. API key in the query string.
+6. That URL, with the key, is written to the log.
+7. The whole user record is sent to the inventory service and logged, along with the full response body.
+8. `env()` at call sites returns `null` after `config:cache`.
+9. The response is used without checking the status.
+10. `json()['data']['available']` crashes on a missing key or a `404`.
+11. HTTP calls run inside `DB::transaction()` while `lockForUpdate` holds the row.
+12. One sequential stock request per item.
+13. No correlation ID.
+14. The test hits the real network and covers only the happy path.
+
 Run `git stash` or `git checkout .` between attempts to get the buggy code back.
