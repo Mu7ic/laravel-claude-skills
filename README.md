@@ -38,7 +38,7 @@ On older versions, add the marketplace first:
 /plugin install laravel-skills@laravel-claude-skills
 ```
 
-Update later with `/plugin update laravel-skills`. All seven skills together add about 350 tokens to each session; the full text of a skill is loaded only when it triggers.
+Update later with `/plugin update laravel-skills`. All seven skills together add under 400 tokens to each session; the full text of a skill is loaded only when it triggers.
 
 Manual install, personal (all projects):
 
