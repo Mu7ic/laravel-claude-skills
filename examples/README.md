@@ -1,6 +1,6 @@
 # Examples
 
-`demo-app/` is a small Laravel 12 code skeleton with bugs planted on purpose. It is not a runnable app (no `vendor/`, no migrations): it exists so you can see what the skills find and fix.
+`demo-app/` is a small Laravel 12 code skeleton with bugs planted on purpose. It is not a runnable app (no `vendor/`, no full schema): it exists so you can see what the skills find and fix.
 
 Install the skills (see the main README), open Claude Code in `examples/demo-app` and try the prompts below. Skills trigger on their own; you do not need to name them.
 
@@ -69,5 +69,29 @@ Planted issues:
 12. One sequential stock request per item.
 13. No correlation ID.
 14. The test hits the real network and covers only the happy path.
+
+## Race conditions -> `laravel-race-conditions`
+
+Files: `app/Services/TicketShop.php`, `database/migrations/2026_12_01_000000_create_ticket_shop_tables.php`, `tests/Feature/TicketShopTest.php`.
+
+```
+Review TicketShop, its migration and its test. Customers sometimes report double charges and we oversold an event last week.
+```
+
+Planted issues:
+
+1. `buy()` checks the stock in PHP on an already loaded model, then decrements.
+2. `pay()` calls `lockForUpdate()` outside a transaction, so the lock protects nothing.
+3. `pay()` has no idempotency key: a double click charges twice.
+4. `redeem()` uses `firstOrCreate()` without a unique index.
+5. `reserveSeat()` locks existing bookings instead of the event, so new ones slip in.
+6. `refund()` releases the cache lock before the transaction commits.
+7. The lock TTL (5 s) is shorter than the HTTP timeout (30 s).
+8. The refund request runs inside the transaction.
+9. The wallet is credited outside the "already refunded" check.
+10. `transfer()` locks wallets in argument order, so opposite transfers deadlock.
+11. The test buys twice in a row, so it passes on the broken code.
+
+`cancel()` is correct on purpose: the skill should not report it.
 
 Run `git stash` or `git checkout .` between attempts to get the buggy code back.

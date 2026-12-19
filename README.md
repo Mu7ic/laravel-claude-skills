@@ -22,6 +22,7 @@ Production-minded **Agent Skills for Laravel and PostgreSQL**. Drop them into Cl
 | [`laravel-api-resource-scaffold`](skills/laravel-api-resource-scaffold/SKILL.md) | Full CRUD API (migration to tests) from a short model description |
 | [`laravel-queue-safety`](skills/laravel-queue-safety/SKILL.md) | Idempotent jobs, `afterCommit`, retries with backoff, `timeout` vs `retry_after`, safe payloads |
 | [`laravel-http-client-resilience`](skills/laravel-http-client-resilience/SKILL.md) | Calls to other services: timeouts, safe retries, idempotency keys, correlation IDs, no secrets in logs, `Http::fake` tests |
+| [`laravel-race-conditions`](skills/laravel-race-conditions/SKILL.md) | Overselling, double submits, duplicates: conditional updates, `lockForUpdate`, unique indexes, `Cache::lock`, and a test that really catches the race |
 
 ## Install
 
@@ -38,7 +39,7 @@ On older versions, add the marketplace first:
 /plugin install laravel-skills@laravel-claude-skills
 ```
 
-Update later with `/plugin update laravel-skills`. All seven skills together add under 400 tokens to each session; the full text of a skill is loaded only when it triggers.
+Update later with `/plugin update laravel-skills`. All eight skills together add about 450 tokens to each session; the full text of a skill is loaded only when it triggers.
 
 Manual install, personal (all projects):
 
@@ -59,7 +60,7 @@ Restart Claude Code. Skills trigger automatically from their descriptions.
 
 ## Try it
 
-[`examples/demo-app`](examples/demo-app) is a small Laravel skeleton with N+1 queries, an unsafe payment job and a fragile HTTP client planted on purpose. [`examples/README.md`](examples/README.md) lists the prompts to run and every issue the skills should find.
+[`examples/demo-app`](examples/demo-app) is a small Laravel skeleton with N+1 queries, an unsafe payment job, a fragile HTTP client and race conditions planted on purpose. [`examples/README.md`](examples/README.md) lists the prompts to run and every issue the skills should find.
 
 ## Usage examples
 
@@ -70,6 +71,7 @@ Restart Claude Code. Skills trigger automatically from their descriptions.
 - "Scaffold an API for an `Invoice` model with amount, status, due_date" -> `laravel-api-resource-scaffold`
 - "Can this job charge a customer twice?" -> `laravel-queue-safety`
 - "Review our client for the inventory service" -> `laravel-http-client-resilience`
+- "We sold more tickets than we had, why?" -> `laravel-race-conditions`
 
 ## Validate
 
